@@ -8,6 +8,7 @@
 using namespace std;
 
 int main() {
+    enable_ansi_colors();
     while (true) {
         clear_screen();
         show_hello_menu();

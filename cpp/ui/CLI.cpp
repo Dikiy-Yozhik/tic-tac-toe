@@ -5,6 +5,10 @@
 #include <iomanip>
 #include <cstdlib>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 using namespace std;
 
 void clear_screen() {
@@ -16,14 +20,14 @@ void clear_screen() {
 }
 
 void show_game_title() {
-    cout << R"(
+    cout << green(R"(
  _______ _      _______         _______             
 |__   __(_)    |__   __|       |__   __|       
    | |   _  ___   | | __ _  ___   | | ___   ___ 
    | |  | |/ __|  | |/ _` |/ __|  | |/ _ \ / _ \
    | |  | | (__   | | (_| | (__   | | (_) |  __/
    |_|  |_|\___|  |_|\__,_|\___|  |_|\___/ \___|
-)" << endl;
+)") << endl;
 }
 
 void show_hello_menu() {
@@ -43,7 +47,7 @@ void show_hello_menu() {
 
 void show_goodbye() {
     clear_screen();
-    cout << R"(
+    cout << green(R"(
   _____                 _ _               
  / ____|               | | |              
 | |  __  ___   ___   __| | |__  _   _  ___ 
@@ -54,7 +58,7 @@ void show_goodbye() {
                                 |___/      
     
     Thank you for playing!
-)" << endl;
+)") << endl;
 }
 
 void show_unknown_command() {
@@ -121,7 +125,7 @@ void show_board(const Board& board) {
     for (int r = 0; r < 3; ++r) {
         cout << " ";
         for (int c = 0; c < 3; ++c) {
-            cout << cell_char(board, r, c);
+            cout << colorize(board.get(r, c));
             if (c < 2) cout << " | ";
         }
         cout << "\n";
@@ -158,4 +162,34 @@ void show_invalid_move() {
 
 void show_invalid_input() {
     cout << "\nInvalid input. Please enter two numbers: row col\n";
+}
+
+void enable_ansi_colors() {
+#ifdef _WIN32
+    // Включаем ANSI в Windows Terminal/новой консоли
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut == INVALID_HANDLE_VALUE) return;
+
+    DWORD dwMode = 0;
+    if (!GetConsoleMode(hOut, &dwMode)) return;
+
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    SetConsoleMode(hOut, dwMode);
+#endif
+}
+
+static const char* CLR_RESET = "\x1b[0m";
+static const char* CLR_RED   = "\x1b[31m";
+static const char* CLR_BLUE  = "\x1b[34m";
+static const char* CLR_GREEN = "\x1b[32m";
+
+std::string colorize(char s) {
+    if (s == 'X') return std::string(CLR_BLUE) + "X" + CLR_RESET;
+    if (s == 'O') return std::string(CLR_RED)  + "O" + CLR_RESET;
+    if (s == ' ') return ".";
+    return std::string(1, s);
+}
+
+std::string green(const std::string& s) {
+    return std::string(CLR_GREEN) + s + CLR_RESET;
 }

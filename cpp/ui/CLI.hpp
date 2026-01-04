@@ -25,4 +25,9 @@ void wait_for_enter();
 void print_divider();
 void print_centered(const std::string& text);
 
+// Цвета
+void enable_ansi_colors();
+std::string colorize(char s);
+std::string green(const std::string& s);
+
 #endif
