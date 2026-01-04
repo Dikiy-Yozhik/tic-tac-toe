@@ -3,6 +3,7 @@
 
 #include "../inc/game.hpp"
 #include "../inc/human_player.hpp"
+#include "../inc/bot_player.hpp"
 #include "../../ui/CLI.hpp"
 
 using namespace std;
@@ -24,9 +25,8 @@ void start_human_game() {
 }
 
 void start_bot_game() {
-    // Пока бот не подключён: просто игра как vs human, но через этот пункт меню.
     HumanPlayer p1('X');
-    HumanPlayer p2('O');
+    BotPlayer p2('O');
 
     int t = start_game(p1, p2);
     if (t != 0) {
